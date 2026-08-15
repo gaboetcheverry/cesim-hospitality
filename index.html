@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CESIM Hospitality Lab · De Novato a Director General</title>
+<style>
+:root{--oro:#c9a24b;--oro2:#e6c37a;--azul:#0e3a5c;--azul2:#155e8f;--verde:#1e8e5a;--ambar:#c77700;--rojo:#c0392b;--fondo:#0f1626;--tarjeta:#182238;--tarjeta2:#1f2c47;--texto:#eef3fa;--gris:#9fb0c5;--borde:#2c3b5c;--radio:14px;--sombra:0 6px 18px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1200px 500px at 80% -10%,#1b2b4a 0%,var(--fondo) 60%);color:var(--texto);line-height:1.55;min-height:100vh}
+header{position:sticky;top:0;z-index:50;background:linear-gradient(120deg,#0b1220,#12203a);border-bottom:2px solid var(--oro);padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:1.2rem;color:var(--oro2)}
+header .sub{font-size:.78rem;color:var(--gris)}
+.modos{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:5px;border-radius:999px}
+.modos button{border:none;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;background:transparent;color:var(--texto)}
+.modos button.activo{background:var(--oro);color:#131313}
+nav{background:#0b1220e6;backdrop-filter:blur(6px);border-bottom:1px solid var(--borde);display:flex;overflow-x:auto;padding:8px 12px;gap:6px;position:sticky;top:0;z-index:40}
+nav button{border:1px solid var(--borde);background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap;font-weight:600;color:var(--gris)}
+nav button.activo{background:var(--oro);color:#131313;border-color:var(--oro)}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+section{display:none}
+section.visible{display:block;animation:ap .35s ease}
+@keyframes ap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{color:var(--oro2);margin-bottom:6px}
+h3{margin:14px 0 6px;color:#fff}
+p{margin:6px 0}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:var(--radio);padding:18px;margin:14px 0;box-shadow:var(--sombra)}
+.grid{display:grid;gap:14px}.grid2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.grid3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.btn{display:inline-block;border:none;background:var(--oro);color:#131313;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:700;font-size:.92rem}
+.btn:hover{background:var(--oro2)}
+.btn.sec{background:transparent;color:var(--oro2);border:1px solid var(--oro)}
+.btn.mini{padding:6px 12px;font-size:.8rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#24344f;color:var(--oro2)}
+.t-verde,.t-ambar,.t-rojo{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff}
+.t-verde{background:var(--verde)}.t-ambar{background:var(--ambar)}.t-rojo{background:var(--rojo)}
+body.mode-exp .solo-ana{display:none}body.mode-ana .solo-exp{display:none}
+.aviso{border-left:5px solid var(--ambar);background:#3a2c14;padding:10px 14px;border-radius:8px;margin:10px 0}
+.peligro{border-left:5px solid var(--rojo);background:#3a1712;padding:10px 14px;border-radius:8px;margin:10px 0}
+.exito{border-left:5px solid var(--verde);background:#12301f;padding:10px 14px;border-radius:8px;margin:10px 0}
+.critico{border-left:5px solid var(--oro);background:#2a2410;padding:10px 14px;border-radius:8px;margin:10px 0}
+details{margin:8px 0;border:1px solid var(--borde);border-radius:10px;padding:8px 12px;background:var(--tarjeta2)}
+summary{cursor:pointer;font-weight:600;color:var(--oro2)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}
+th,td{border:1px solid var(--borde);padding:8px;text-align:left;vertical-align:top}
+th{background:#24344f;color:var(--oro2)}
+input[type=range]{width:100%}
+input[type=text],textarea,select{width:100%;border:1px solid var(--borde);border-radius:10px;padding:10px;font:inherit;background:#0f1626;color:var(--texto)}
+.progreso{background:#24344f;border-radius:999px;height:12px;overflow:hidden;margin:8px 0}
+.progreso>div{background:linear-gradient(90deg,var(--oro),var(--oro2));height:100%;width:0%;transition:width .4s}
+.opcion{display:block;width:100%;text-align:left;margin:6px 0;padding:12px 14px;border:1px solid var(--borde);border-radius:10px;background:var(--tarjeta2);cursor:pointer;font:inherit;color:var(--texto)}
+.opcion:hover{border-color:var(--oro)}
+.opcion.correcta{background:#12301f;border-color:var(--verde)}
+.opcion.incorrecta{background:#3a1712;border-color:var(--rojo)}
+.num{font-size:1.45rem;font-weight:800;color:var(--oro2)}
+.etiq{font-size:.75rem;color:var(--gris);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.check-item{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-bottom:1px dashed var(--borde)}
+.check-item input{margin-top:4px;transform:scale(1.2)}
+.ronda-btn{margin:4px}
+.ronda-btn.activo{background:var(--oro);color:#131313}
+footer{background:#0b1220;border-top:2px solid var(--oro);text-align:center;padding:18px;font-size:.8rem;color:var(--gris)}
+@media print{nav,.modos{display:none}}
+</style>
+</head>
+<body class="mode-exp">
+
+<header>
+  <div><h1>🏨 CESIM Hospitality Lab</h1><div class="sub">De novato a Director General · Caso “Gran Bahía”</div></div>
+  <div class="modos"><button id="btnExp" onclick="setMode('exp')">🟢 Explorador</button><button id="btnAna" onclick="setMode('ana')">🔵 Analista</button></div>
+</header>
+
+<nav id="nav">
+  <button class="activo" data-tab="inicio">🏠 Inicio</button>
+  <button data-tab="aprender">📚 Aprender</button>
+  <button data-tab="rondas">🗺️ Rondas</button>
+  <button data-tab="simulador">🧪 Simulador</button>
+  <button data-tab="inter">🔗 Interrelaciones</button>
+  <button data-tab="kpis">📊 KPIs</button>
+  <button data-tab="glosario">📖 Glosario</button>
+  <button data-tab="quiz">🏆 Reto</button>
+  <button data-tab="check">✅ Checklist</button>
+  <button data-tab="bitacora">📝 Bitácora</button>
+  <button data-tab="asesor">🤖 Asesor</button>
+</nav>
+
+<main>
+
+<section id="inicio" class="visible">
+  <div class="tarjeta">
+    <h2>¡Bienvenido/a, futuro Director General! 🚀</h2>
+    <p>Vas a dirigir el hotel <strong>Gran Bahía</strong>: habitaciones, restaurante, housekeeping, mantenimiento, personal y compras. Esta app te entrena para decidir con criterio en el simulador <strong>CESIM Hospitality</strong>.</p>
+    <p class="solo-exp">🟢 <strong>Modo Explorador:</strong> lenguaje simple, secretos tácticos y alertas claras para no financieros.</p>
+    <p class="solo-ana">🔵 <strong>Modo Analista:</strong> revenue management, USALI, GOPPAR, elasticidades y análisis financiero avanzado.</p>
+    <div class="grid grid2" style="margin-top:12px">
+      <div class="tarjeta" style="margin:0"><h3>🟢 No financiero/a</h3><p>Aprende con analogías: el hotel como un organismo vivo donde el servicio es el corazón.</p><button class="btn" onclick="setMode('exp');showTab('aprender')">Entrar como Explorador</button></div>
+      <div class="tarjeta" style="margin:0"><h3>🔵 Financiero/a</h3><p>Profundiza en RevPAR, GOPPAR, USALI, elasticidad por segmento y gestión de ingresos.</p><button class="btn" onclick="setMode('ana');showTab('aprender')">Entrar como Analista</button></div>
+    </div>
+  </div>
+  <div class="tarjeta"><h3>📈 Tu progreso</h3><div class="etiq">Módulos completados</div><div class="progreso"><div id="barraProgreso"></div></div><p id="txtProgreso"></p></div>
+  <div class="tarjeta">
+    <h3>🏆 Las 3 Reglas de Oro del caso</h3>
+    <ol style="padding-left:20px">
+      <li><strong>Lee la caja azul</strong> antes de mover controles: el mensaje superior de cada ronda es tu pista principal.</li>
+      <li><strong>Usa el Chat Asesor</strong> (abajo a la derecha del simulador) con palabras clave: “precio”, “GOP”, “mantenimiento”.</li>
+      <li><strong>Tu meta NO es la ocupación:</strong> es el <strong>Margen GOP (&gt;45%)</strong> y tu <strong>Caja Acumulada</strong>. Llenar el hotel a $1,000 te hace perder dinero.</li>
+    </ol>
+  </div>
+  <div class="tarjeta"><h3>🕹️ Tus 5 palancas de poder</h3>
+    <table><tr><th>Palanca</th><th>Secreto táctico</th></tr>
+    <tr><td>💵 Tarifa (ADR)</td><td>Más de $2,500 en temporada normal sin buen servicio = fuga de clientes.</td></tr>
+    <tr><td>🍽️ Restaurante (A&B)</td><td>Precio justo $350–$550. Más de $600 = reseñas pésimas y CSAT cae.</td></tr>
+    <tr><td>📣 Marketing</td><td>No es gasto, es inversión: evita el hotel vacío en rondas competitivas.</td></tr>
+    <tr><td>🧹 Housekeeping</td><td>Menos de 10 recamaristas = cuartos sucios y CSAT −20 puntos. Alta temporada: 12–15.</td></tr>
+    <tr><td>🔧 Mantenimiento</td><td>Es el escudo del hotel. Ronda 5: $100,000+ o CSAT −25 de golpe.</td></tr></table>
+  </div>
+</section>
+
+<section id="aprender"><h2>📚 Ruta de aprendizaje guiado</h2><p>Avanza módulo por módulo y márcalo al terminar.</p><div id="listaLecciones"></div></section>
+
+<section id="rondas">
+  <h2>🗺️ Hoja de ruta táctica por rondas</h2>
+  <p>Selecciona la ronda y revisa qué pasa, qué hacer y los números clave.</p>
+  <div id="rondaBotones"></div>
+  <div class="tarjeta" id="rondaPanel"></div>
+</section>
+
+<section id="simulador">
+  <h2>🧪 Laboratorio What-If del hotel</h2>
+  <p>Elige la ronda, mueve las 5 palancas y observa consecuencias <em>antes</em> de decidir. (Modelo educativo simplificado: 50 habitaciones · 30 días.)</p>
+  <div class="tarjeta">
+    <div class="etiq">Ronda / escenario</div>
+    <select id="simRonda" onchange="calcularSim()"></select>
+    <div class="grid grid3" style="margin-top:10px">
+      <div><div class="etiq">Tarifa habitación (ADR): <span id="vAdr"></span></div><input type="range" id="sAdr" min="1000" max="3000" step="50" value="2000"></div>
+      <div><div class="etiq">Platillo restaurante: <span id="vRes"></span></div><input type="range" id="sRes" min="200" max="800" step="25" value="400"></div>
+      <div><div class="etiq">Marketing: <span id="vMkt"></span></div><input type="range" id="sMkt" min="0" max="60000" step="2500" value="15000"></div>
+      <div><div class="etiq">Recamaristas: <span id="vHk"></span></div><input type="range" id="sHk" min="5" max="20" step="1" value="10"></div>
+      <div><div class="etiq">Mantenimiento: <span id="vMnt"></span></div><input type="range" id="sMnt" min="0" max="150000" step="5000" value="40000"></div>
+    </div>
+    <div id="simRecom" class="critico"></div>
+  </div>
+  <div class="grid grid3" id="simResultados"></div>
+  <div class="tarjeta"><h3>🚨 Alertas del Director General</h3><div id="simAlertas"></div></div>
+  <div class="tarjeta critico"><h3>🧠 Preguntas de pensamiento crítico</h3>
+    <ul style="padding-left:20px">
+      <li>¿Mi tarifa está respaldada por servicio e instalaciones, o solo por avaricia?</li>
+      <li>¿Qué segmento domina esta ronda (leisure o corporativo) y qué valora?</li>
+      <li>Si la ocupación sube, ¿mi housekeeping aguanta sin que el CSAT colapse?</li>
+      <li>¿Este marketing defiende mi precio o estoy regalando margen?</li>
+      <li>¿Mi GOP proyectado supera el 45% o estoy comprando ocupación cara?</li>
+    </ul>
+  </div>
+</section>
+
+<section id="inter"><h2>🔗 Interrelaciones: el efecto dominó</h2><p>Toca una palanca y mira cómo repercute en todo el hotel.</p><div id="interBotones"></div><div class="tarjeta" id="interPanel"></div></section>
+
+<section id="kpis"><h2>📊 Indicadores de éxito (KPIs)</h2>
+  <p class="solo-exp">🟓 Explicaciones simples; abre “versión técnica” cuando quieras profundizar.</p>
+  <p class="solo-ana">🔵 KPIs del sector con fórmulas, según la lógica USALI y revenue management.</p>
+  <div class="grid grid2" id="kpiGrid"></div>
+</section>
+
+<section id="glosario"><h2>📖 Glosario Hospitality</h2>
+  <p>Busca cualquier término; se adapta a tu modo de aprendizaje.</p>
+  <div class="tarjeta"><input type="text" id="gBuscar" placeholder="🔍 Buscar… (RevPAR, CSAT, USALI, early bird…)" oninput="renderGlosario()"><div style="margin-top:8px"><select id="gCat" onchange="renderGlosario()"></select></div></div>
+  <div class="grid grid2" id="glosarioGrid"></div>
+</section>
+
+<section id="quiz"><h2>🏆 Reto: ¿listo para dirigir?</h2><p>Retroalimentación inmediata en cada respuesta.</p><div class="tarjeta" id="quizCaja"></div></section>
+
+<section id="check"><h2>✅ Checklist antes de enviar la ronda</h2><div class="progreso"><div id="barraCheck"></div></div><p id="txtCheck" style="font-size:.85rem;color:var(--gris)"></p><div class="tarjeta" id="listaCheck"></div></section>
+
+<section id="bitacora"><h2>📝 Bitácora del Director General</h2>
+  <p>Reflexiona cada ronda: aquí se construye el pensamiento estratégico.</p>
+  <div class="tarjeta">
+    <div class="grid grid2">
+      <div><div class="etiq">Ronda</div><input type="text" id="bRonda" placeholder="Ej. Ronda 4"></div>
+      <div><div class="etiq">Prioridad siguiente ronda</div><input type="text" id="bPrioridad" placeholder="Ej. mantenimiento 100k"></div>
+    </div>
+    <div class="etiq" style="margin-top:8px">¿Qué funcionó y por qué?</div><textarea id="bBien" rows="2"></textarea>
+    <div class="etiq" style="margin-top:8px">¿Qué falló y por qué?</div><textarea id="bMal" rows="2"></textarea>
+    <div class="etiq" style="margin-top:8px">Aprendizaje clave</div><textarea id="bAprende" rows="2"></textarea>
+    <p style="margin-top:10px"><button class="btn" onclick="guardarBitacora()">💾 Guardar</button> <button class="btn sec" onclick="exportarBitacora()">⬇️ Exportar .txt</button> <button class="btn sec" onclick="borrarBitacora()">🗑️ Borrar</button></p>
+  </div>
+  <div id="listaBitacora"></div>
+</section>
+
+<section id="asesor"><h2>🤖 Asesor virtual del hotel</h2>
+  <p>Escribe una palabra clave (como el Chat Asesor del simulador) y recibe orientación táctica.</p>
+  <div class="tarjeta">
+    <input type="text" id="chatIn" placeholder="Ej. precio, GOP, mantenimiento, ocupación, csat, marketing, restaurante…" onkeydown="if(event.key==='Enter')preguntarAsesor()">
+    <p style="margin-top:10px"><button class="btn" onclick="preguntarAsesor()">💬 Consultar</button></p>
+    <div id="chatOut" class="exito" style="display:none"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>CESIM Hospitality Lab · App educativa basada en: Guía Táctica “Caso Gran Bahía” · Programa ETE27707 Simulador de Hospitalidad · Cesim Hospitality (cesim.com) · Infografía “Ciclo Maestro de Decisión”.<br>Herramienta de aprendizaje: no reemplaza el simulador oficial.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const guardar=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const leer=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+let modo=leer('hosp_modo','exp');
+function setMode(m){modo=m;guardar('hosp_modo',m);document.body.classList.toggle('mode-exp',m==='exp');document.body.classList.toggle('mode-ana',m==='ana');$('#btnExp').classList.toggle('activo',m==='exp');$('#btnAna').classList.toggle('activo',m==='ana');renderLecciones();renderKPIs();renderGlosario();}
+function showTab(id){document.querySelectorAll('main section').forEach(s=>s.classList.remove('visible'));$('#'+id).classList.add('visible');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('activo',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+/* ===== LECCIONES ===== */
+const lecciones=[
+{id:'l1',icon:'🏨',t:'¿Qué es CESIM Hospitality y cómo se gana?',s:'Diriges un hotel con restaurante compitiendo contra otros equipos. Se gana <strong>haciendo dinero sin destruir el servicio</strong>: tu meta es el <strong>Margen GOP (&gt;45%)</strong> y la <strong>Caja Acumulada</strong>, con el CSAT cuidando tu futuro.',f:'Decisiones oficiales: revenue management, promoción de ventas, alimentos y bebidas (menu engineering), housekeeping, gestión de personal y compras (procurement). El éxito se mide con utilidad operativa, utilidad neta, retorno sobre activos y flujos de efectivo; los resultados se reportan según el Sistema Uniforme de Contabilidad (USALI) para la industria hotelera y de restaurantes. Incluye también decisiones ESG que afectan el atractivo del hotel.',k:['Ocupación ≠ rentabilidad.','GOP = ingresos − gastos operativos.','CSAT sostiene la demanda futura.'],q:'¿Por qué llenar el hotel a $1,000 puede hacerte perder dinero?'},
+{id:'l2',icon:'🕹️',t:'Las 5 palancas de poder',s:'<strong>ADR</strong> (tarifa), <strong>precio restaurante</strong>, <strong>marketing</strong>, <strong>housekeeping</strong> y <strong>mantenimiento</strong>. Mueves una y todas las demás reaccionan: ingresos, costos y satisfacción.',f:'ADR y A&B determinan ingresos; marketing y promoción mueven demanda; housekeeping y mantenimiento sostienen CSAT, que modula demanda futura y permite tarifas premium; nómina, marketing y mantenimiento alimentan los costos que definen el GOP.',k:['Cada palanca tiene un “secreto” (ver Inicio).','El servicio respalda el precio.','Los costos definen el margen.'],q:'Si subes ADR 20% sin tocar servicio, ¿qué pasa con CSAT y ocupación?'},
+{id:'l3',icon:'💵',t:'Revenue management: la tarifa correcta en el momento correcto',s:'Cobra según la temporada y los eventos. En el simulador fijas tarifas por anticipación de compra: <strong>last minute/walk-in</strong>, <strong>regular (2 semanas)</strong> y <strong>early bird (4 semanas)</strong>, más tarifa corporativa. Regla: sin servicio superior, no pases de $2,500 en temporada normal.',f:'El revenue management usa datos del hotel para influir ocupación y ADR y maximizar ingresos. RevPAR = ADR × ocupación. Mantienes una “imagen de precio” frente a la competencia; la estacionalidad y eventos especiales desplazan la demanda; el segmento corporativo tiene menor elasticidad-precio.',k:['Audita ADR y RevPAR previos antes de mover tarifas.','Temporada alta → tarifa alta con servicio que aguante.','Corporativo paga más y come más en el hotel.'],q:'Ocupación 95% con ADR muy bajo: ¿qué te dice eso de tu revenue management?'},
+{id:'l4',icon:'📣',t:'Promoción de ventas: tus 6 opciones',s:'El marketing es tu megáfono: en rondas de guerra de precios evita el hotel vacío. A veces conviene invertir $30,000+ para destacar sin regalar tarifa.',f:'Seis opciones con efecto y costo distintos: (1) descuento de reservación por internet, (2) cuota para gran intermediario de internet (OTA), (3) promoción adicional a clientes corporativos, (4) promoción adicional a leisure, (5) ventas opacas, (6) servicios de promotores externos. Cada una mueve demanda de segmentos distintos con costos y efectos de imagen diferentes.',k:['Elige canal según el segmento de la ronda.','Ventas opacas llenan cuartos pero cuidan la imagen de precio.','En guerra de tarifas: pelea o diferencia, nunca te quedes en medio.'],q:'En ronda 4 (guerra de tarifas), ¿pelearías con precio o con marketing? Justifica.'},
+{id:'l5',icon:'🍽️',t:'Menu engineering: el restaurante que sí deja dinero',s:'Precio justo del platillo: <strong>$350–$550</strong>. Más de $600 y el huésped se siente estafado: reseñas pésimas y CSAT cae. En ronda corporativa, el restaurante es tu mina de oro.',f:'Decides un menú de 4 platillos: ingrediente clave, fresco/congelado/preprocesado, estilo de servicio y preparación; además la lista de bebidas (más amplia = bar más atractivo pero mayor costo fijo). El simulador muestra costos por ingrediente y tiempo de preparación, y márgenes por platillo y del restaurante. También arreglo de mesas y personal.',k:['Mira el margen por platillo antes de fijar precios.','Corporativo = attach alto de A&B.','Food cost y merma castigan la utilidad.'],q:'¿Qué platillos conviene diseñar para un congreso corporativo?'},
+{id:'l6',icon:'🧹',t:'Housekeeping y mantenimiento: el alma y el escudo',s:'Menos de <strong>10 recamaristas</strong> = cuartos sucios y CSAT −20. Alta temporada: <strong>12–15</strong>. Mantenimiento evita que el hotel envejezca; en ronda 5 dispara a <strong>$100,000+</strong> o CSAT −25.',f:'Housekeeping gestiona limpieza de habitaciones, áreas públicas y exterior, con personal propio y/o outsourcing, calidad, áreas prioritarias y actividades del gerente. El mantenimiento preventivo evita el correctivo (más caro y visible); el desgaste acumulado castiga CSAT y limita tarifas premium.',k:['El personal se ajusta a la demanda proyectada.','Preventivo &lt; correctivo, siempre.','CSAT es un activo financiero.'],q:'¿Qué duele más: pagar 3 recamaristas extra o perder 20 puntos de CSAT?'},
+{id:'l7',icon:'👥',t:'Recursos humanos: plantilla que aguanta la temporada',s:'Personal permanente, temporal y flexible. Si permanentes y temporales no alcanzan, entran flexibles automáticamente (más caros). Capacita y compensa: el servicio lo da la gente.',f:'Decides plantilla por función (permanente/temporal), política de compensación, compensación de personal clave, política de temporales y capacitación. Cada gerente (recepción, restaurante, housekeeping, mantenimiento, hotel) recibe una prioridad por ronda con resultados distintos. RR.HH. impacta satisfacción de empleados y clientes.',k:['Alinea plantilla con el forecast de ocupación.','Flexible automático = costo caro de no planear.','Capacitación sostiene calidad y CSAT.'],q:'¿Cuándo conviene personal temporal vs permanente?'},
+{id:'l8',icon:'📦',t:'Compras (procurement) y ESG',s:'Compra según demanda: lo fresco se echa a perder si te pasas; si te falta, el reabastecimiento automático carísimo castiga tu caja. Y ser sostenible atrae clientes.',f:'Planificas compras de consumibles de habitaciones, bebidas e ingredientes considerando stock y demanda; la merma por perecederos y el reabastecimiento automático con costo extra son riesgos gemelos. Las decisiones ESG (ambiental, social, gobernanza) influyen en el atractivo del hotel y pueden crear ventaja competitiva.',k:['Forecast de demanda = base de compras.','Equilibra merma vs desabasto.','ESG no es adorno: es demanda y reputación.'],q:'¿Qué riesgo cuesta más: merma o reabastecimiento urgente?'},
+{id:'l9',icon:'🧾',t:'Finanzas del hotel: USALI, GOP y margen',s:'Tu estado resulta así: ingresos de habitaciones + restaurante − costos de cada departamento − gastos generales = <strong>GOP</strong>. De ahí tu margen y tu caja.',f:'USALI ordena el P&G por departamentos (Habitaciones, A&B) con gastos departamentales y gastos operativos no distribuidos. KPIs del sector: ADR, RevPAR, RevPOR, GOPPAR; además utilidad operativa, utilidad neta, ROA y flujos de efectivo. Distingue fijos (nómina base, bebidas amplias) de variables (insumos por habitación ocupada).',k:['Margen GOP = GOP / ingresos totales.','GOPPAR vigila beneficio por habitación disponible.','La caja acumulada es la meta final.'],q:'¿En qué se diferencia el GOP de la utilidad neta?'},
+{id:'l10',icon:'🔄',t:'El ciclo maestro de decisión',s:'1) <strong>Analiza el mercado</strong> (caja azul, estacionalidad, eventos). 2) <strong>Audita</strong> tu ADR y RevPAR previo y proyecta. 3) <strong>Alinea</strong> menú, tarifas, plantilla y mantenimiento al segmento esperado.',f:'Mismo ciclo con benchmarking contra competidores, proyecciones de hotel y restaurante y cuenta de resultados proyectada en el área de decisión; itera cada ronda y valida con el Chat Asesor y los reportes USALI.',k:['Decide con datos, no con miedo.','Primero el escenario, luego los números.','Documenta hipótesis en la bitácora.'],q:'¿Qué señal de la ronda anterior te obliga a cambiar la estrategia hoy?'}
+];
+function renderLecciones(){const done=leer('hosp_done',[]);$('#listaLecciones').innerHTML=lecciones.map(l=>{const ok=done.includes(l.id);const prim=modo==='exp'?l.s:l.f;const sec=modo==='exp'?l.f:l.s;return '<div class="tarjeta"><h3>'+l.icon+' '+l.t+' '+(ok?'<span class="t-verde">Completada ✔</span>':'')+'</h3><p>'+prim+'</p><details><summary>'+(modo==='exp'?'Ver versión técnica 🔵':'Ver versión simple 🟢')+'</summary><p>'+sec+'</p></details><h3>💡 Ideas clave</h3><ul style="padding-left:20px">'+l.k.map(k=>'<li>'+k+'</li>').join('')+'</ul><div class="critico">🧠 <strong>Piensa:</strong> '+l.q+'</div><button class="btn mini" onclick="toggleLeccion(\''+l.id+'\')">'+(ok?'Marcar pendiente':'✅ Completada')+'</button></div>';}).join('');actualizarProgreso();}
+function toggleLeccion(id){let d=leer('hosp_done',[]);d=d.includes(id)?d.filter(x=>x!==id):d.concat(id);guardar('hosp_done',d);renderLecciones();}
+function actualizarProgreso(){const d=leer('hosp_done',[]).length;const p=Math.round(d/lecciones.length*100);$('#barraProgreso').style.width=p+'%';$('#txtProgreso').textContent='Has completado '+d+' de '+lecciones.length+' módulos ('+p+'%).';}
+
+/* ===== RONDAS ===== */
+const rondas=[
+{n:'🟢 R1 · Apertura',q:'Mercado estable; los huéspedes prueban tu hotel.',t:'No seas avaricioso: ADR ≈ $2,000, platillo $400 y mínimo 10 recamaristas. Meta: entender cómo reaccionan los números.',num:'ADR ~$2,000 · A&B $400 · HK ≥10',r:'Subir tarifa sin reputación ni servicio.'},
+{n:'🟡 R2 · Auge vacacional',q:'¡Vacaciones! La demanda base sube muchísimo.',t:'Sube ADR para capturar valor, PERO sube housekeeping a 12–15 e invierte en marketing: si el hotel se llena con 10 recamaristas, el servicio colapsa.',num:'HK 12–15 · Marketing activo · ADR al alza',r:'Ocupación alta + personal corto = CSAT desplomado.'},
+{n:'🔵 R3 · Congreso corporativo',q:'Viajeros de negocios que pagan con tarjeta de la empresa: menor sensibilidad al precio.',t:'Explota el restaurante (A&B): les encanta comer bien. Sube un poco el mantenimiento para lucir impecable.',num:'A&B prioridad · Mantenimiento ↑ · ADR firme',r:'Descuidar instalaciones frente a clientes exigentes.'},
+{n:'🔴 R4 · Guerra de tarifas',q:'La competencia bajó precios; clientes súper sensibles.',t:'Dos caminos: (a) bajar ADR a $1,500–$1,700, o (b) la inteligente: mantener precio y meter $30,000+ en marketing para destacar pese a ser más caro.',num:'ADR $1,500–1,700 ó Marketing ≥$30,000',r:'Quedarse en tierra de nadie: precio medio sin diferenciación.'},
+{n:'🟠 R5 · Desgaste de instalaciones',q:'Tras 4 meses intensos el hotel está destrozado: alfombras, alberca, agua caliente.',t:'ALERTA ROJA: dispara mantenimiento a $100,000+ o tu CSAT cae 25 puntos de un plumazo.',num:'Mantenimiento ≥$100,000',r:'Ahorrar en mantenimiento = regalar reputación.'},
+{n:'🏆 R6 · Cosecha (Maximizar GOP)',q:'Último mes, sin sorpresas: dinero puro.',t:'Optimiza: recorta publicidad y personal sobrante; mantén precios altos si tu reputación es buena. Meta: Margen GOP &gt;45%.',num:'Margen GOP &gt;45% · Caja acumulada',r:'Gastar en palancas que ya no rinden en la última ronda.'}
+];
+let rondaSel=0;
+function renderRondas(){$('#rondaBotones').innerHTML=rondas.map((r,i)=>'<button class="btn sec ronda-btn '+(i===rondaSel?'activo':'')+'" onclick="selRondaTab('+i+')">'+r.n.split('·')[0]+'</button>').join('');const r=rondas[rondaSel];$('#rondaPanel').innerHTML='<h3>'+r.n+'</h3><p><strong>¿Qué pasa?</strong> '+r.q+'</p><p><strong>🎯 Táctica:</strong> '+r.t+'</p><p><strong>🔢 Números clave:</strong> <span class="badge">'+r.num+'</span></p><div class="peligro">⛔ <strong>Riesgo:</strong> '+r.r+'</div>';}
+function selRondaTab(i){rondaSel=i;renderRondas();}
+
+/* ===== SIMULADOR ===== */
+const ESC={1:{base:62,fair:2000,sens:1.0,att:.55,mkt:10000,mnt:30000,st:10},2:{base:85,fair:2400,sens:.8,att:.60,mkt:20000,mnt:40000,st:13},3:{base:70,fair:2600,sens:.6,att:.85,mkt:15000,mnt:50000,st:12},4:{base:66,fair:1600,sens:1.6,att:.50,mkt:30000,mnt:40000,st:11},5:{base:60,fair:2000,sens:1.0,att:.55,mkt:15000,mnt:100000,st:10},6:{base:65,fair:2200,sens:.9,att:.60,mkt:10000,mnt:30000,st:10}};
+$('#simRonda').innerHTML=Object.keys(ESC).map(k=>'<option value="'+k+'">'+rondas[k-1].n+'</option>').join('');
+function badge(n){return '<span class="t-'+n+'">'+(n==='verde'?'OK':n==='ambar'?'Atención':'Riesgo')+'</span>';}
+function calcularSim(){
+ const r=+$('#simRonda').value,e=ESC[r];
+ const adr=+$('#sAdr').value,res=+$('#sRes').value,mkt=+$('#sMkt').value,hk=+$('#sHk').value,mnt=+$('#sMnt').value;
+ $('#vAdr').textContent='$'+adr.toLocaleString('es');$('#vRes').textContent='$'+res;$('#vMkt').textContent='$'+mkt.toLocaleString('es');$('#vHk').textContent=hk;$('#vMnt').textContent='$'+mnt.toLocaleString('es');
+ $('#simRecom').innerHTML='🎯 Recomendados en esta ronda: ADR ≈ $'+e.fair.toLocaleString('es')+' · Platillo $350–550 · Recamaristas ≥'+e.st+' · Mantenimiento ≥$'+e.mnt.toLocaleString('es')+' · Marketing ≥$'+e.mkt.toLocaleString('es');
+ let occ=e.base,csat=78,att=e.att;const al=[];
+ const gap=(adr-e.fair)/e.fair;
+ if(gap>0)occ-=gap*45*e.sens;else occ+=Math.min(8,-gap*25*e.sens);
+ occ+=Math.min(r===4?15:12,mkt/(r===4?4000:5000));
+ if(adr>2500&&(hk<12||mnt<e.mnt))al.push(['aviso','Cobras más de $2,500 sin servicio superior que lo respalde: fuga de clientes asegurada.']);
+ if(mkt<e.mkt)al.push(['aviso','Marketing por debajo de lo que exige esta ronda: riesgo de hotel vacío.']);
+ const need=Math.max(10,Math.round(occ/6.5));
+ if(hk<10){csat-=20;occ-=4;al.push(['peligro','Housekeeping &lt;10: cuartos sucios y CSAT −20 puntos.']);}
+ else if(hk<need){csat-=(need-hk)*3;al.push(['aviso','Con esta ocupación necesitas ~'+need+' recamaristas; vas corto: el servicio se degrada.']);}
+ if(r===5&&mnt<100000){csat-=25;al.push(['peligro','Ronda 5 sin mantenimiento ≥$100,000: CSAT −25 de un plumazo.']);}
+ else if(mnt<e.mnt*.6){csat-=8;al.push(['aviso','Mantenimiento bajo: el hotel envejece y limita tu tarifa.']);}
+ if(res>600){csat-=10;att*=.75;al.push(['peligro','Platillo &gt;$600: el huésped se siente estafado → reseñas pésimas y menos comensales.']);}
+ else if(res>=350&&res<=550){csat+=4;}
+ csat=Math.max(5,Math.min(100,Math.round(csat)));
+ if(csat>=85)occ+=3;if(csat<60)occ-=6;
+ occ=Math.max(10,Math.min(100,Math.round(occ)));
+ const sold=50*occ/100,n=30;
+ const roomRev=sold*n*adr,abRev=sold*n*att*res,totRev=roomRev+abRev;
+ const costs=hk*8000+mkt+mnt+sold*n*250+120000;
+ const gop=totRev-costs,margin=totRev>0?gop/totRev*100:0;
+ const revpar=roomRev/1500,goppar=gop/1500;
+ const nOcc=occ>=75?'verde':occ>=55?'ambar':'rojo';
+ const nCs=csat>=80?'verde':csat>=65?'ambar':'rojo';
+ const nMg=margin>=45?'verde':margin>=30?'ambar':'rojo';
+ const nGp=goppar>0?'verde':(goppar>-100?'ambar':'rojo');
+ $('#simResultados').innerHTML=
+ '<div class="tarjeta" style="margin:0"><div class="etiq">Ocupación estimada</div><div class="num">'+occ+'%</div>'+badge(nOcc)+'</div>'+
+ '<div class="tarjeta" style="margin:0"><div class="etiq">CSAT estimado</div><div class="num">'+csat+'</div>'+badge(nCs)+'</div>'+
+ '<div class="tarjeta" style="margin:0"><div class="etiq">RevPAR</div><div class="num">$'+Math.round(revpar).toLocaleString('es')+'</div><small>habitación</small></div>'+
+ '<div class="tarjeta" style="margin:0"><div class="etiq">GOP estimado</div><div class="num">$'+Math.round(gop).toLocaleString('es')+'</div>'+badge(nGp)+'</div>'+
+ '<div class="tarjeta" style="margin:0"><div class="etiq">Margen GOP</div><div class="num">'+margin.toFixed(1)+'%</div>'+badge(nMg)+' <small>meta &gt;45%</small></div>'+
+ '<div class="tarjeta" style="margin:0"><div class="etiq">GOPPAR</div><div class="num">$'+Math.round(goppar).toLocaleString('es')+'</div>'+badge(nGp)+'</div>';
+ if(r===4&&mkt>=30000&&adr>1700)al.push(['exito','Estrategia inteligente de guerra de tarifas: precio firme defendido con marketing fuerte.']);
+ if(margin>=45&&csat>=80)al.push(['exito','Escenario de Director General: margen &gt;45% con clientes felices.']);
+ if(al.length===0)al.push(['exito','Escenario coherente. Verifica contra la caja azul de la ronda antes de enviar.']);
+ $('#simAlertas').innerHTML=al.map(x=>'<div class="'+x[0]+'">'+(x[0]==='exito'?'✅ ':x[0]==='peligro'?'⛔ ':'⚠️ ')+x[1]+'</div>').join('');
+}
+['sAdr','sRes','sMkt','sHk','sMnt'].forEach(id=>$('#'+id).addEventListener('input',calcularSim));
+
+/* ===== INTERRELACIONES ===== */
+const areas={
+adr:{n:'💵 Tarifa (ADR)',af:['Ingresos: principal fuente de revenue.','Ocupación: tarifa alta sin respaldo baja demanda.','Imagen de precio: posiciona el hotel frente a competidores.'],por:['CSAT y mantenimiento: sostienen tarifas premium.','Estacionalidad y eventos: definen el “precio justo”.','Competencia: en guerra de tarifas la sensibilidad se dispara.'],tip:'Audita ADR y RevPAR previos; cobra por temporada y segmento, no por avaricia.'},
+res:{n:'🍽️ Restaurante (A&B)',af:['Ingresos secundarios y margen total (RevPOR).','CSAT: precio &gt;$600 se percibe estafa.','Atractivo para corporativos en congresos.'],por:['Segmento de la ronda: corporativo come más en el hotel.','Menu engineering: costos por platillo y bebidas.','CSAT general del hotel.'],tip:'Mantén $350–$550 y diseña el menú mirando el margen por platillo.'},
+mkt:{n:'📣 Marketing',af:['Demanda y ocupación.','GOP: costo que debe rendir en ventas.','Defensa del precio en guerras de tarifas.'],por:['Presupuesto y estrategia GOP.','Segmento objetivo (6 opciones de promoción).','Competencia y estacionalidad.'],tip:'Es inversión: en ronda 4, $30,000+ puede valer más que regalar tarifa.'},
+hk:{n:'🧹 Housekeeping',af:['CSAT: limpieza = reseñas y regreso.','Ocupación sostenible: permite subir tarifa.','Costos: nómina que impacta el GOP.'],por:['Forecast de ocupación (alta temporada 12–15).','Presupuesto y política de outsourcing.','Capacitación y RR.HH.'],tip:'Nunca por debajo de 10; ajusta a la demanda proyectada.'},
+mnt:{n:'🔧 Mantenimiento',af:['Instalaciones: sostiene tarifa premium.','CSAT: alberca, agua caliente, alfombras.','GOP futuro: preventivo &lt; correctivo.'],por:['Desgaste acumulado (ronda 5 crítica).','Caja disponible para invertir.','Estrategia de largo plazo.'],tip:'Ronda 5: $100,000+ sin dudarlo; antes, preventivo constante.'}};
+let areaSel='adr';
+function renderInter(){$('#interBotones').innerHTML=Object.keys(areas).map(k=>'<button class="btn sec ronda-btn '+(k===areaSel?'activo':'')+'" onclick="selArea(\''+k+'\')">'+areas[k].n+'</button>').join('');const a=areas[areaSel];$('#interPanel').innerHTML='<h3>'+a.n+' · efecto dominó</h3><h3>➡️ Afecta a</h3><ul style="padding-left:20px">'+a.af.map(x=>'<li>'+x+'</li>').join('')+'</ul><h3>⬅️ Es afectada por</h3><ul style="padding-left:20px">'+a.por.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="critico">💡 '+a.tip+'</div>';}
+function selArea(k){areaSel=k;renderInter();}
+
+/* ===== KPIs ===== */
+const kpis=[
+{n:'RevPAR',s:'Cuánto te deja cada habitación disponible, vendida o no.',f:'Revenue per Available Room = Ingresos de habitaciones / Habitaciones disponibles = ADR × Ocupación.',v:'Creciente y sobre competidores',a:'Estable',r:'Cayendo'},
+{n:'ADR',s:'El precio promedio real que cobras por noche vendida.',f:'Average Daily Rate = Ingresos habitaciones / Habitaciones vendidas. Palanca principal del revenue management.',v:'Alto con CSAT que lo respalde',a:'Alto con ocupación cayendo',r:'Regalado o sin demanda'},
+{n:'Ocupación',s:'% de habitaciones vendidas.',f:'Habitaciones vendidas / disponibles. Alto volumen no garantiza utilidad: vigila su mezcla con ADR.',v:'75–90% con margen',a:'Alta con ADR bajo',r:'&lt;55%'},
+{n:'GOPPAR',s:'La utilidad operativa que te deja cada habitación disponible.',f:'Gross Operating Profit per Available Room = GOP / Habitaciones disponibles. Monitorear sobre la ocupación.',v:'Creciente',a:'Plano',r:'Negativo'},
+{n:'Margen GOP',s:'De cada peso vendido, cuántos centavos de utilidad operativa quedan.',f:'GOP / Ingresos totales. Meta de cosecha &gt;45%. GOP = ingresos − gastos operativos (USALI).',v:'&gt;45%',a:'30–45%',r:'&lt;30%'},
+{n:'CSAT',s:'La satisfacción del cliente: tu reputación y tu futuro.',f:'Score de satisfacción que modula demanda futura, reseñas y sostenibilidad de tarifas premium.',v:'≥80',a:'65–80',r:'&lt;65'},
+{n:'RevPOR',s:'Cuánto ingresa en total cada habitación disponible (cuartos + restaurante).',f:'Revenue per Occupied/Available Room según configuración: captura el aporte de A&B además de habitaciones.',v:'Creciente con A&B fuerte',a:'Dependiente solo de cuartos',r:'Estancado'},
+{n:'Caja acumulada',s:'El dinero real que has juntado en el juego: tu meta final.',f:'Flujos de efectivo acumulados; junto con utilidad operativa, neta y ROA, mide el éxito del equipo.',v:'Creciente',a:'Estancada',r:'Negativa'}];
+function renderKPIs(){$('#kpiGrid').innerHTML=kpis.map(k=>{const prim=modo==='exp'?k.s:k.f,sec=modo==='exp'?k.f:k.s;return '<div class="tarjeta" style="margin:0"><h3>📊 '+k.n+'</h3><p>'+prim+'</p><details><summary>'+(modo==='exp'?'Ver versión técnica 🔵':'Ver versión simple 🟢')+'</summary><p>'+sec+'</p></details><table><tr><th>🟢</th><th>🟡</th><th>🔴</th></tr><tr><td>'+k.v+'</td><td>'+k.a+'</td><td>'+k.r+'</td></tr></table></div>';}).join('');}
+
+/* ===== GLOSARIO ===== */
+const glos=[
+{t:'ADR',c:'Revenue',s:'Precio promedio por habitación vendida.',f:'Average Daily Rate = ingresos de habitaciones / habitaciones vendidas.'},
+{t:'RevPAR',c:'Revenue',s:'Ingreso por habitación disponible, vendida o no.',f:'ADR × ocupación; compara hoteles de distinto tamaño.'},
+{t:'GOPPAR',c:'Revenue',s:'Utilidad operativa por habitación disponible.',f:'GOP / habitaciones disponibles; vigila beneficio, no solo ingreso.'},
+{t:'RevPOR',c:'Revenue',s:'Ingreso total (cuartos + restaurante) por habitación.',f:'Captura el aporte de A&B al revenue total.'},
+{t:'Ocupación',c:'Revenue',s:'% de habitaciones vendidas.',f:'Vendidas / disponibles; alto no siempre significa rentable.'},
+{t:'Tarifa dinámica',c:'Revenue',s:'Cambiar precios según demanda y temporada.',f:'Precios por anticipación de compra: last minute/walk-in, regular (2 sem.), early bird (4 sem.) y corporativo.'},
+{t:'Early bird',c:'Revenue',s:'Descuento por reservar con 4 semanas de anticipación.',f:'Tarifa de compra anticipada que asegura demanda temprana.'},
+{t:'Last minute / walk-in',c:'Revenue',s:'Tarifa de última hora para llenar cuartos.',f:'Precio del período corriente (2 semanas) para capturar demanda tardía.'},
+{t:'Tarifa corporativa',c:'Revenue',s:'Precio pactado con empresas; clientes que no regatean.',f:'Segmento business con menor elasticidad-precio y alto attach de A&B.'},
+{t:'Imagen de precio',c:'Revenue',s:'Cómo te percibe el mercado: caro, justo o barato.',f:'Posicionamiento de largo plazo frente a competencia; las ventas opacas la protegen.'},
+{t:'Benchmarking',c:'Revenue',s:'Compararte con los mejores competidores.',f:'Comparación sistemática de ADR, RevPAR, ocupación y CSAT contra el mercado.'},
+{t:'Estacionalidad',c:'Revenue',s:'Temporadas altas y bajas de demanda.',f:'Patrón predecible (vacaciones, congresos) que define tarifa y plantilla.'},
+{t:'Evento especial',c:'Revenue',s:'Congresos o festivales que disparan la demanda.',f:'Pico de demanda que justifica tarifa alta si el servicio aguanta.'},
+{t:'Segmento de mercado',c:'Marketing',s:'Grupos de clientes: vacaciones vs negocios.',f:'Leisure (sensible a precio) vs corporativo (sensible a servicio y A&B).'},
+{t:'Elasticidad-precio',c:'Marketing',s:'Qué tanto cae tu demanda si subes el precio.',f:'Alta en leisure y guerras de tarifas; baja en corporativo.'},
+{t:'OTA / intermediario de internet',c:'Marketing',s:'Agencias online que te venden cuartos a cambio de comisión.',f:'Canal con cuota asignada; llena ocupación con costo de comisión e imagen.'},
+{t:'Venta opaca',c:'Marketing',s:'Vender barato sin mostrar tu marca.',f:'Llena capacidad ociosa protegiendo la imagen de precio.'},
+{t:'Promoción de ventas',c:'Marketing',s:'Campañas que empujan ventas inmediatas.',f:'Seis opciones: descuento internet, cuota OTA, promo corporativa, promo leisure, opacas, promotores externos.'},
+{t:'Menu engineering',c:'Restaurante',s:'Diseñar el menú para que deje utilidad.',f:'4 platillos: ingrediente, fresco/congelado/preprocesado, estilo y preparación; margen visible por platillo.'},
+{t:'Cubierto',c:'Restaurante',s:'Cada cliente que come en tu restaurante.',f:'Unidad de venta de A&B; base del ticket promedio.'},
+{t:'Ticket promedio',c:'Restaurante',s:'Lo que gasta en promedio cada comensal.',f:'Ingresos A&B / cubiertos.'},
+{t:'Food cost',c:'Restaurante',s:'Cuánto cuestan los ingredientes de un platillo.',f:'% del precio que se va en insumos; clave del margen por platillo.'},
+{t:'Lista de bebidas',c:'Restaurante',s:'Qué tan atractivo es tu bar.',f:'Más amplia = más atractivo pero mayor costo fijo.'},
+{t:'Merma',c:'Restaurante',s:'Ingredientes frescos que se echan a perder.',f:'Riesgo de sobrecomprar perecederos cuando la demanda falla.'},
+{t:'Housekeeping',c:'Operaciones',s:'El departamento que mantiene impecable el hotel.',f:'Limpieza de habitaciones, áreas públicas y exterior; propio y/o outsourcing; calidad y áreas prioritarias.'},
+{t:'Recamarista',c:'Operaciones',s:'Quien limpia los cuartos; el alma del servicio.',f:'&lt;10 → CSAT −20; alta temporada 12–15.'},
+{t:'Outsourcing',c:'Operaciones',s:'Contratar limpieza externa de apoyo.',f:'Complementa o sustituye personal propio; elegir firma y condiciones.'},
+{t:'Mantenimiento preventivo',c:'Operaciones',s:'Cuidar antes de que se rompa.',f:'Inversión que evita fallas visibles y sostiene tarifa premium.'},
+{t:'Mantenimiento correctivo',c:'Operaciones',s:'Reparar cuando ya se rompió.',f:'Más caro y más visible para el huésped; castiga CSAT.'},
+{t:'Desgaste',c:'Operaciones',s:'El envejecimiento natural del hotel.',f:'Acumulado por ocupación intensiva; ronda 5 crítica ($100,000+).'},
+{t:'Consumibles de habitación',c:'Operaciones',s:'Amenities e insumos que usa el huésped.',f:'Parte de procurement: comprar según stock y demanda.'},
+{t:'Reabastecimiento automático',c:'Operaciones',s:'Cuando te falta producto, el sistema compra… carísimo.',f:'Costo extra por no planificar compras.'},
+{t:'Personal permanente',c:'RRHH',s:'Tu planta fija de empleados.',f:'Menor costo relativo y mayor skill; decisión de plantilla por función.'},
+{t:'Personal temporal',c:'RRHH',s:'Contratados por temporada.',f:'Flexibilidad para picos de demanda.'},
+{t:'Personal flexible',c:'RRHH',s:'Entra solo si los otros no alcanzan.',f:'Automático y más caro: señal de mala planeación.'},
+{t:'Capacitación',c:'RRHH',s:'Entrenar a tu gente para servir mejor.',f:'Política de training que impacta satisfacción de empleados y clientes.'},
+{t:'CSAT',c:'RRHH',s:'La calificación de satisfacción de tus clientes.',f:'Métrica que modula demanda futura, reseñas y precio sostenible.'},
+{t:'GOP',c:'Finanzas',s:'La utilidad operativa del hotel.',f:'Gross Operating Profit: ingresos totales − gastos operativos (USALI).'},
+{t:'Margen GOP',c:'Finanzas',s:'Centavos de utilidad por cada peso vendido.',f:'GOP / ingresos totales; meta &gt;45% en cosecha.'},
+{t:'USALI',c:'Finanzas',s:'El “formato oficial” de cuentas hoteleras.',f:'Uniform System of Accounts for the Lodging Industry (y restaurantes): P&G por departamentos.'},
+{t:'Costos fijos',c:'Finanzas',s:'Los pagas aunque el hotel esté vacío.',f:'Nómina base, costos de bar amplio, administración.'},
+{t:'Costos variables',c:'Finanzas',s:'Suben con cada habitación ocupada.',f:'Insumos, consumibles, lavandería por ocupación.'},
+{t:'Nómina',c:'Finanzas',s:'El sueldo de todo tu equipo.',f:'Uno de los mayores costos de hospitalidad; se planea con el forecast.'},
+{t:'Utilidad operativa',c:'Finanzas',s:'Lo que gana el negocio por operar.',f:'Base de GOPPAR y del margen; previa a intereses e impuestos.'},
+{t:'ROA',c:'Finanzas',s:'Qué tanto rinden los activos del hotel.',f:'Return on Assets: utilidad / activos; mide eficiencia del capital.'},
+{t:'Caja acumulada',c:'Finanzas',s:'El dinero real juntado en el juego.',f:'Meta final junto al margen GOP; flujos de efectivo acumulados.'},
+{t:'Forecast',c:'Finanzas',s:'Tu pronóstico de demanda e ingresos.',f:'Base de compras, plantilla, tarifas y proyecciones USALI.'},
+{t:'ESG',c:'Estrategia',s:'Ser sostenible y justo también atrae huéspedes.',f:'Decisiones ambientales, sociales y de gobernanza que influyen en el atractivo del hotel y ventaja competitiva.'},
+{t:'KPI',c:'Aprendizaje',s:'Indicador clave de desempeño.',f:'Métrica financiera u operativa de seguimiento (GOPPAR, ADR, RevPAR, RevPOR, CSAT).'},
+{t:'Pensamiento crítico',c:'Aprendizaje',s:'Cuestionar antes de decidir.',f:'Evidencia, supuestos y alternativas antes de mover palancas.'},
+{t:'Pensamiento estratégico',c:'Aprendizaje',s:'Ver el hotel completo y el largo plazo.',f:'Coherencia entre tarifa, servicio, plantilla y caja a lo largo de las rondas.'}
+];
+function renderGlosario(){const cats=['Todas',...new Set(glos.map(g=>g.c))];const sel=$('#gCat').value||'Todas';$('#gCat').innerHTML=cats.map(c=>'<option '+(c===sel?'selected':'')+'>'+c+'</option>').join('');const q=($('#gBuscar').value||'').toLowerCase();const lista=glos.filter(g=>(sel==='Todas'||g.c===sel)&&(g.t.toLowerCase().includes(q)||g.s.toLowerCase().includes(q)||g.f.toLowerCase().includes(q)));$('#glosarioGrid').innerHTML=lista.length?lista.map(g=>{const prim=modo==='exp'?g.s:g.f,sec=modo==='exp'?g.f:g.s;return '<div class="tarjeta" style="margin:0"><span class="badge">'+g.c+'</span><h3>'+g.t+'</h3><p>'+prim+'</p><details><summary>'+(modo==='exp'?'Ver versión técnica 🔵':'Ver versión simple 🟢')+'</summary><p>'+sec+'</p></details></div>';}).join(''):'<div class="tarjeta">Sin resultados. Prueba otra palabra.</div>';}
+
+/* ===== QUIZ ===== */
+const quiz=[
+{q:'¿Cuál es la meta final del caso Gran Bahía?',o:['Ocupación 100%','Margen GOP &gt;45% y Caja Acumulada','CSAT 100','El ADR más alto'],c:1,e:'Llenar el hotel regalando tarifas destruye utilidad: la meta es rentabilidad y caja.'},
+{q:'Rango justo del platillo en el restaurante:',o:['$200–$300','$350–$550','$600–$800','$1,000+'],c:1,e:'Más de $600 se percibe estafa: reseñas pésimas y caída de CSAT.'},
+{q:'¿Qué pasa con menos de 10 recamaristas?',o:['Nada','CSAT cae ~20 puntos','Sube la ocupación','Baja el food cost'],c:1,e:'Cuartos sucios → clientes enojados → CSAT −20 de golpe.'},
+{q:'En la ronda 5, el mantenimiento debe ser…',o:['$20,000','$50,000','$100,000 o más','$0 si todo funciona'],c:2,e:'El desgaste acumulado castiga brutalmente: sin $100k, CSAT −25.'},
+{q:'En temporada normal, sin servicio superior, no cobres más de…',o:['$1,500','$2,000','$2,500','$3,500'],c:2,e:'Por encima de $2,500 sin respaldo, la gente se va.'},
+{q:'RevPAR se calcula como…',o:['ADR × Ocupación','GOP / habitaciones','Ingresos A&B / cubiertos','Caja / rondas'],c:0,e:'Revenue per Available Room = ADR × ocupación = ingresos cuartos / disponibles.'},
+{q:'GOPPAR mide…',o:['Ingresos por habitación disponible','Utilidad operativa por habitación disponible','Satisfacción por huésped','Ventas del restaurante'],c:1,e:'GOP / habitaciones disponibles: monitorea beneficio, no solo volumen.'},
+{q:'En guerra de tarifas, la opción inteligente además de bajar precio es…',o:['Recortar housekeeping','Marketing ≥$30,000 para destacar','Subir el platillo a $700','Cerrar el restaurante'],c:1,e:'Defiende tu precio diferenciándote; regalar tarifa destruye margen.'},
+{q:'El segmento corporativo (ronda 3)…',o:['Es muy sensible al precio','Come poco en el hotel','Paga con tarjeta de la empresa y valora buen restaurante','No usa mantenimiento'],c:2,e:'Oportunidad de oro para A&B con instalaciones impecables.'},
+{q:'En alta temporada, housekeeping recomendado:',o:['8','10','12–15','20+'],c:2,e:'Si el hotel se llena con 10 recamaristas, el servicio colapsa.'},
+{q:'¿Qué debes leer antes de mover controles cada ronda?',o:['El foro','La caja azul / mensaje superior','El logo del equipo','Nada'],c:1,e:'El mensaje de la ronda es tu pista principal de escenario.'},
+{q:'Los resultados financieros del simulador se reportan según…',o:['NIIF','USALI','SAT','IFRS 17'],c:1,e:'Sistema Uniforme de Contabilidad para la industria hotelera (y de restaurantes).'},
+{q:'Si compras frescos de más y la demanda falla, ocurre…',o:['Merma (se echan a perder)','Reabastecimiento automático','Sube el CSAT','Baja la nómina'],c:0,e:'Y si compras de menos, reabastecimiento automático con costo extra: ambos castigan.'},
+{q:'El personal flexible se activa cuando…',o:['Tú lo decides','Permanentes y temporales no alcanzan (más caro)','El CSAT baja','Hay evento especial'],c:1,e:'Es el costo caro de no planear la plantilla con el forecast.'}
+];
+let qIdx=0,qScore=0,qLock=false;
+function renderQuiz(){if(qIdx>=quiz.length){const p=Math.round(qScore/quiz.length*100);const msg=p>=80?'🏅 ¡Nivel Director General! Dominas el Gran Bahía.':p>=60?'💪 Sólido. Refuerza los módulos fallados.':p>=40?'📚 Vas creciendo: repasa la ruta.':'🌱 Todo director empezó aquí: recorre los módulos con calma.';$('#quizCaja').innerHTML='<h3>Resultado: '+qScore+' / '+quiz.length+' ('+p+'%)</h3><p>'+msg+'</p><div class="critico">🧠 ¿Qué concepto debes reforzar antes de la próxima ronda?</div><button class="btn" onclick="qIdx=0;qScore=0;renderQuiz()">🔄 Reintentar</button>';return;}qLock=false;const it=quiz[qIdx];$('#quizCaja').innerHTML='<p class="etiq">Pregunta '+(qIdx+1)+' de '+quiz.length+' · Puntaje: '+qScore+'</p><h3>'+it.q+'</h3>'+it.o.map((op,i)=>'<button class="opcion" onclick="responder('+i+')">'+op+'</button>').join('')+'<div id="qF"></div>';}
+function responder(i){if(qLock)return;qLock=true;const it=quiz[qIdx];document.querySelectorAll('.opcion').forEach((b,j)=>{if(j===it.c)b.classList.add('correcta');if(j===i&&i!==it.c)b.classList.add('incorrecta');b.disabled=true;});if(i===it.c)qScore++;$('#qF').innerHTML='<div class="'+(i===it.c?'exito':'aviso')+'">'+(i===it.c?'✅ ¡Correcto! ':'⚠️ Casi. ')+it.e+'</div><button class="btn" onclick="qIdx++;renderQuiz()">Siguiente →</button>';}
+
+/* ===== CHECKLIST ===== */
+const checks=['Leí la caja azul / mensaje superior de la ronda','Identifiqué estacionalidad y eventos especiales','Audité mi ADR y RevPAR previos antes de fijar tarifas','ADR coherente con la temporada (≤$2,500 sin servicio superior)','Platillo en rango justo $350–$550 (nunca &gt;$600)','Menú diseñado con margen visible (menu engineering)','Housekeeping ≥10 (12–15 en alta temporada)','Mantenimiento acorde al desgaste (≥$100,000 en R5)','Marketing acorde a la competencia (≥$30,000 en guerra)','Promoción elegida según segmento (corporativo vs leisure)','Compras alineadas al forecast (sin merma ni reabastecimiento caro)','Plantilla permanente/temporal alineada a ocupación esperada','Revisé la cuenta de resultados proyectada','Margen GOP proyectado &gt;45% y caja protegida','Consideré movimientos de la competencia','Registré hipótesis y aprendizajes en la bitácora'];
+function renderCheck(){const d=leer('hosp_check',[]);$('#listaCheck').innerHTML=checks.map((c,i)=>'<div class="check-item"><input type="checkbox" '+(d.includes(i)?'checked':'')+' onchange="toggleCheck('+i+')"><span>'+c+'</span></div>').join('');const p=Math.round(d.length/checks.length*100);$('#barraCheck').style.width=p+'%';$('#txtCheck').textContent=d.length===checks.length?'✅ Listos para enviar la ronda con criterio de Director General.':'Completado: '+p+'% · '+d.length+'/'+checks.length;}
+function toggleCheck(i){let d=leer('hosp_check',[]);d=d.includes(i)?d.filter(x=>x!==i):d.concat(i);guardar('hosp_check',d);renderCheck();}
+
+/* ===== BITÁCORA ===== */
+function guardarBitacora(){const e={r:$('#bRonda').value||'—',p:$('#bPrioridad').value||'—',b:$('#bBien').value,m:$('#bMal').value,a:$('#bAprende').value,f:new Date().toLocaleDateString('es')};const l=leer('hosp_bit',[]);l.unshift(e);guardar('hosp_bit',l);['bRonda','bPrioridad','bBien','bMal','bAprende'].forEach(id=>$('#'+id).value='');renderBitacora();}
+function renderBitacora(){const l=leer('hosp_bit',[]);$('#listaBitacora').innerHTML=l.length?l.map(e=>'<div class="tarjeta"><h3>📅 '+e.r+' <span class="badge">'+e.f+'</span></h3><p><strong>✔ Funcionó:</strong> '+e.b+'</p><p><strong>✖ Falló:</strong> '+e.m+'</p><p><strong> Aprendizaje:</strong> '+e.a+'</p><p><strong>🎯 Prioridad:</strong> '+e.p+'</p></div>').join(''):'<div class="tarjeta">Aún no hay reflexiones.</div>';}
+function exportarBitacora(){const l=leer('hosp_bit',[]);if(!l.length){alert('No hay entradas.');return;}const t=l.map(e=>'RONDA: '+e.r+' ('+e.f+')\nFuncionó: '+e.b+'\nFalló: '+e.m+'\nAprendizaje: '+e.a+'\nPrioridad: '+e.p+'\n----------------\n').join('');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='bitacora-hospitality.txt';a.click();}
+function borrarBitacora(){if(confirm('¿Borrar todas las reflexiones?')){guardar('hosp_bit',[]);renderBitacora();}}
+
+/* ===== ASESOR ===== */
+function preguntarAsesor(){const q=($('#chatIn').value||'').toLowerCase();const out=$('#chatOut');out.style.display='block';let r='';
+if(/precio|adr|tarifa/.test(q))r='💵 Revisa la temporada: R1 ≈$2,000; R2 sube con personal 12–15; R3 firme (corporativo); R4 $1,500–1,700 o defiende con marketing; nunca &gt;$2,500 sin servicio superior.';
+else if(/gop|margen|utilidad|caja|dinero/.test(q))r='🏆 La meta es Margen GOP &gt;45% y Caja Acumulada, no ocupación. Recorta lo que no rinde (publicidad/personal sobrante) y cobra lo justo.';
+else if(/ocupacion|demanda|vacio|vacas/.test(q))r='🛎️ Si la ocupación cayó: revisa estacionalidad, tu precio vs competencia y tu marketing. En guerra de tarifas, $30,000+ de promoción puede sostener tu precio.';
+else if(/csat|satisfaccion|reseñas|cliente/.test(q))r='⭐ CSAT se protege con housekeeping ≥10 (12–15 en alta), mantenimiento al día y platillo ≤$600. Un CSAT &lt;60 destruye demanda futura.';
+else if(/mantenimiento/.test(q))r='🔧 Es el escudo del hotel. Ronda 5: $100,000+ obligatorio o CSAT −25. Antes, preventivo constante para sostener tarifa.';
+else if(/housekeeping|limpieza|recamarista|personal|plantilla/.test(q))r='🧹 Mínimo 10 recamaristas siempre; 12–15 en alta temporada. Usa temporales para picos y evita que el flexible automático (caro) trabaje por ti.';
+else if(/marketing|publicidad|promocion/.test(q))r='📣 Tienes 6 opciones: descuento internet, cuota OTA, promo corporativa, promo leisure, opacas y promotores externos. Elige según el segmento de la ronda.';
+else if(/restaurante|comida|menu|alimentos|bebida/.test(q))r='🍽️ Platillo $350–$550. En ronda corporativa, explota A&B. Diseña el menú mirando margen por platillo y cuidado con la merma de frescos.';
+else if(/compra|abastec|inventario|stock/.test(q))r='📦 Compra con el forecast: frescos de más = merma; de menos = reabastecimiento automático carísimo.';
+else if(/ronda|estrategia|plan/.test(q))r='🗺️ R1 abre suave · R2 sube precio+personal · R3 corporativo=A&B · R4 guerra: precio o marketing · R5 mantenimiento 100k · R6 cosecha GOP &gt;45%.';
+else if(/esg|sostenib/.test(q))r='🌱 Las decisiones ESG mejoran el atractivo del hotel: pueden darte ventaja competitiva con los clientes.';
+else if(/usali|estados|resultados|financier/.test(q))r='🧾 Los resultados siguen USALI: ingresos por departamento (cuartos, A&B) menos gastos departamentales y generales = GOP. De ahí RevPAR, GOPPAR y margen.';
+else r='🤖 Escribe una palabra clave: precio, GOP, ocupación, csat, mantenimiento, housekeeping, marketing, restaurante, compras, ronda, esg o usali.';
+out.innerHTML='<strong>Asesor:</strong> '+r;}
+
+/* ===== INIT ===== */
+setMode(modo);renderRondas();renderInter();calcularSim();renderQuiz();renderCheck();renderBitacora();
+</script>
+</body>
+</html>
